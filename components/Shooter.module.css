@@ -1,0 +1,239 @@
+.booth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-height: 100dvh;
+  padding: 14px 16px max(28px, env(safe-area-inset-bottom));
+  background: #000;
+  color: #fff;
+}
+.finder {
+  position: relative;
+  width: min(100%, calc((100dvh - 370px) * var(--ar)), 860px);
+  min-width: min(100%, 240px);
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  background: #1f1d1c;
+}
+.video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.empty {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: var(--ink);
+  text-align: center;
+}
+.count {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 4%;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(4rem, 15vh, 8.5rem);
+  line-height: 1;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+  animation: tick 0.35s ease-out;
+}
+@keyframes tick {
+  from { transform: scale(1.35); opacity: 0.2; }
+}
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+.lens {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cfccc8;
+  font-size: 0.92rem;
+}
+.lens i {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #8d8883;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #9db9cf 0 10%, #26333d 24%, #050607 70%);
+}
+/* 왼쪽은 빨간 커튼, 오른쪽은 남색 커튼 */
+.drape {
+  position: absolute;
+  inset-block: 0;
+  width: 51%;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.42) 0 3%, rgb(255 255 255 / 0.13) 7%, rgb(0 0 0 / 0.08) 11%, rgb(0 0 0 / 0.42) 14%), var(--cloth);
+  transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.drape[data-side="left"] {
+  left: 0;
+  --cloth: #a5342a;
+  transform-origin: left;
+}
+.drape[data-side="right"] {
+  right: 0;
+  --cloth: #33445a;
+  transform-origin: right;
+}
+.drape[data-open="true"] {
+  transform: scaleX(0.05);
+}
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slots li {
+  display: grid;
+  place-items: center;
+  height: 58px;
+  overflow: hidden;
+  border: 1px solid #55514e;
+  color: #a5a19c;
+}
+.slots li[data-now="true"] {
+  border-color: #ff5a48;
+  color: #ff8a7c;
+  box-shadow: 0 0 0 1px #ff5a48;
+}
+.slots img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  max-width: 680px;
+  text-align: center;
+}
+.controls > p {
+  flex-basis: 100%;
+  color: #cfccc8;
+}
+.start {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+/* 카메라 셔터 */
+.start i {
+  width: 58px;
+  height: 58px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #d8402f;
+  background-clip: content-box;
+  padding: 4px;
+  transition: padding 0.12s;
+}
+.start:hover:not(:disabled) i,
+.start:active i {
+  padding: 8px;
+}
+.start:disabled {
+  opacity: 0.45;
+}
+.upload {
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.upload:focus-within {
+  outline: 3px solid #7db8ea;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 24px;
+}
+.options fieldset {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.options legend {
+  float: inline-start;
+  margin-inline-end: 8px;
+  padding: 0;
+}
+.options fieldset label {
+  position: relative;
+}
+.options fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.options fieldset span {
+  display: block;
+  padding: 8px 15px;
+  border: 1px solid #6b6763;
+}
+.options fieldset input:checked + span {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+}
+.options fieldset input:focus-visible + span {
+  outline: 3px solid #7db8ea;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.options select {
+  max-width: 220px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #6b6763;
+  background: #1f1d1c;
+}
+/* 화면 전체가 조명이 됩니다 */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #fff;
+}

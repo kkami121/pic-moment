@@ -1,72 +1,120 @@
 # Pic Moment
 
-Next.js App Router 기반의 "인생 4컷" 스타일 웹 서비스입니다. 브라우저 카메라를 통해 4장을 촬영하고, Canvas API로 세로형 4컷 이미지를 합성한 뒤 로컬에 다운로드할 수 있습니다.
+브라우저가 그대로 포토부스가 되는 웹 앱입니다. 앱을 설치하지 않고 카메라만 켜면 네 컷을 찍고, 꾸미고, 저장할 수 있습니다. 멀리 있는 사람과는 반쪽씩 찍어 한 장으로 합칩니다.
 
-## 폴더 구조
+![혼자 모드의 시작 화면](docs/images/home-solo.jpg)
 
-```text
-pic-moment/
-├─ app/
-│  ├─ camera/
-│  │  ├─ camera.module.css
-│  │  └─ page.tsx
-│  ├─ result/
-│  │  ├─ result.module.css
-│  │  └─ page.tsx
-│  ├─ globals.css
-│  ├─ layout.tsx
-│  ├─ page.module.css
-│  └─ page.tsx
-├─ components/
-│  ├─ CameraCapture.module.css
-│  ├─ CameraCapture.tsx
-│  ├─ FourCutPreview.module.css
-│  └─ FourCutPreview.tsx
-├─ lib/
-│  ├─ camera.ts
-│  └─ canvas.ts
-├─ .dockerignore
-├─ .eslintrc.json
-├─ .gitignore
-├─ Dockerfile
-├─ next.config.ts
-├─ next-env.d.ts
-├─ package.json
-├─ public/
-│  └─ .gitkeep
-├─ README.md
-└─ tsconfig.json
-```
+- **혼자**: 테마를 고르면 자동으로 여러 장을 찍고, 마음에 드는 컷만 골라 인화합니다. 사진은 서버로 보내지 않습니다.
+- **둘이서 (반쪽 네컷)**: 네 컷의 한쪽만 찍어 링크로 보내면, 받은 사람이 나머지 반쪽을 채웁니다. 완성본은 둘 다 저장할 수 있습니다.
 
-## 실행 방법
+## 화면
+
+### 혼자 찍기
+
+| 1. 촬영 | 2. 컷 고르기 |
+| --- | --- |
+| ![카운트다운 중인 촬영 화면](docs/images/shoot.jpg) | ![찍은 사진 중 네 장을 고르는 화면](docs/images/pick.jpg) |
+| 필름 톤이 적용된 화면을 보며 찍습니다. 잠깐 멈추거나 바로 찍을 수 있습니다. | 고른 순서대로 들어갑니다. 한 컷만 다시 찍을 수도 있습니다. |
+
+| 3. 인화와 꾸미기 | 4. 내 사진함 |
+| --- | --- |
+| ![톤, 테마, 종이, 문구, 스티커를 바꾸는 화면](docs/images/darkroom.jpg) | ![인화한 사진이 모여 있는 사진함](docs/images/album.jpg) |
+| 찍은 뒤에도 톤, 테마, 종이, 문구, 스티커를 바꿀 수 있습니다. | 인화한 사진은 이 브라우저에 자동으로 보관됩니다. |
+
+### 둘이서 찍기
+
+![둘이서 모드의 시작 화면](docs/images/home-duo.jpg)
+
+두 사람이 각자 찍은 반쪽이 가운데에서 자연스럽게 이어집니다.
+
+![두 반쪽이 합쳐진 결과 화면](docs/images/half-done.jpg)
+
+### 휴대폰
+
+| 시작 | 촬영 | 반쪽을 받았을 때 |
+| --- | --- | --- |
+| ![휴대폰 시작 화면](docs/images/mobile-home.jpg) | ![휴대폰 촬영 화면](docs/images/mobile-shoot.jpg) | ![반쪽 네컷 초대 화면](docs/images/mobile-half.jpg) |
+
+### 테마 9종
+
+![아홉 가지 테마](docs/images/themes.jpg)
+
+화면 속 인물은 모두 AI로 만든 가상 인물입니다.
+
+## 기능
+
+| 구분 | 내용 |
+| --- | --- |
+| 테마 | 올드 스트립, 누아르 9컷, 라이트 리크, 할리퀸, 그레이룸, 로우 필름, 테이프, 별 일기, 인스턴트 9컷 |
+| 톤 | 실버 흑백, 소프트 그레이, 1960 세피아, 다이렉트 플래시, 앰버 필름, 크림, 밀키 블루, 원본. 기본값은 테마마다 흑백이나 필름 톤입니다. |
+| 촬영 | 3·5·8초 간격 자동 촬영, 화면 플래시, 셔터음, 좌우 반전, 카메라 선택, 가진 사진으로 만들기 |
+| 꾸미기 | 문구, 날짜, 종이 색, 스티커 6종 (끌어서 옮기고 크기와 각도 조절) |
+| 저장 | JPG, PNG, 4×6 인화용, 9:16 스토리용, 움직이는 네컷 영상, 공유하기 |
+| 이어 하기 | 혼자 찍은 뒤 새로고침해도 컷 고르기부터 다시 시작 |
+| 반쪽 네컷 | 왼쪽·오른쪽 선택, 한마디 남기기, 만든 사람만 삭제 가능. 올드 스트립, 라이트 리크, 그레이룸, 로우 필름에서 지원 |
+| 언어 | 한국어, 영어, 일본어, 중국어, 인도네시아어, 스페인어, 아랍어, 프랑스어, 러시아어, 포르투갈어, 독일어. 접속 환경에 맞춰 자동 선택 |
+
+움직이는 네컷과 공유하기 버튼은 브라우저가 지원할 때만 보입니다.
+
+## 실행
 
 ```bash
 npm install
-npm run dev
+npm run dev          # 개발 서버, http://localhost:3000
 ```
-
-브라우저에서 `http://localhost:3000` 으로 접속합니다.
-
-## 빌드 및 실행
 
 ```bash
 npm run build
-npm run start
+npm run start        # 배포용 빌드로 실행
 ```
 
-## Docker 개발 실행
+Docker로 개발하려면 다음 명령을 씁니다.
 
 ```bash
 docker compose -f docker-compose.dev.yml up --build
 ```
 
-- 브라우저에서 `http://localhost:3000` 으로 접속합니다.
-- 소스 코드는 로컬 폴더를 컨테이너에 마운트하므로 수정 사항이 개발 서버에 반영됩니다.
-- Windows 환경의 파일 변경 감지를 위해 polling 옵션을 활성화했습니다.
+카메라는 HTTPS 또는 localhost에서만 켜집니다. 휴대폰으로 확인하려면 HTTPS 주소가 필요합니다. 빌드할 때 Google Fonts에서 글꼴을 받으므로 인터넷 연결도 필요합니다.
 
-## AWS 배포 개요
+## 배포
 
-- `next.config.ts` 에 `output: "standalone"` 를 설정해 컨테이너 배포에 적합하게 구성했습니다.
-- `Dockerfile` 을 사용하면 AWS App Runner, ECS Fargate, Elastic Beanstalk(도커 기반)로 바로 확장할 수 있습니다.
-- 정적 자산은 CloudFront + S3, 앱 서버는 ALB 뒤 ECS/App Runner 조합으로 분리할 수 있습니다.
-- HTTPS 종료, 캐시 정책, 로그 수집은 배포 환경에서 별도로 설정하는 것을 권장합니다.
+```bash
+docker build -t pic-moment .
+docker run -p 3000:3000 -v pic-moment-data:/data pic-moment
+```
+
+`/data` 볼륨을 연결하지 않으면 컨테이너를 새로 만들 때 반쪽 네컷 사진이 사라집니다. 파일로 저장하므로 서버를 여러 대로 늘리려면 공유 저장소가 필요합니다.
+
+| 환경 변수 | 기본값 | 설명 |
+| --- | --- | --- |
+| `DATA_DIR` | `.data` (Docker는 `/data`) | 반쪽 네컷 저장 위치 |
+| `MAX_HALVES` | `5000` | 동시에 보관할 최대 개수 |
+
+업로드 횟수는 `x-forwarded-for`의 IP를 기준으로 시간당 20회까지 허용합니다. 앞단 프록시가 이 헤더를 직접 설정해야 합니다.
+
+## 사진 보관
+
+| | 혼자 | 둘이서 |
+| --- | --- | --- |
+| 저장 위치 | 사용자의 브라우저 (IndexedDB) | 서버의 `DATA_DIR`, 완성본은 각자의 브라우저에도 저장 |
+| 볼 수 있는 사람 | 본인 | 링크를 가진 모든 사람 |
+| 사라지는 때 | 방문 기록을 지우거나 직접 삭제할 때 | 30일이 지나면 링크가 닫힘. 만든 사람은 먼저 삭제 가능 |
+
+## 구조
+
+Next.js 15 App Router, React 19, TypeScript, CSS Modules를 씁니다. 그 밖의 실행용 라이브러리는 없습니다.
+
+| 위치 | 역할 |
+| --- | --- |
+| `app/` | 홈, `/booth`(촬영), `/album`(사진함), `/half/[id]`(반쪽 네컷), `/api/halves` |
+| `components/BoothFacade.tsx` | 시작 화면의 부스, 입장권 버튼 |
+| `components/Booth.tsx`, `Shooter.tsx`, `PickCuts.tsx`, `Darkroom.tsx` | 촬영 단계, 카메라, 컷 고르기, 인화와 꾸미기 |
+| `components/HalfRoom.tsx` | 반쪽 네컷 링크 화면 |
+| `lib/themes.ts` | 테마의 크기, 칸 배치, 종이 색 |
+| `lib/looks.ts`, `lib/grade.ts` | 필름 톤 값과 이를 적용하는 WebGL 셰이더 (미리보기와 결과물 공용) |
+| `lib/compose.ts`, `lib/motion.ts` | 인화지 합성, 4×6·스토리 변환, 움직이는 네컷 영상 |
+| `lib/db.ts` | 기기 안 사진함과 임시 저장 (IndexedDB) |
+| `lib/server/halves.ts` | 반쪽 네컷 저장, 보관 기간, 업로드 제한 |
+| `lib/translations/index.ts` | 11개 언어 문구 |
+
+앞으로 추가할 기능, 남은 확인 사항, 개발할 때 주의할 점은 [README_DEV.md](README_DEV.md)에 있습니다.

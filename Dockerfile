@@ -13,6 +13,9 @@ FROM node:22-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
+# 반쪽 네컷 사진 저장 위치. 볼륨을 연결해야 재배포 후에도 남습니다.
+ENV DATA_DIR=/data
+VOLUME /data
 
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
